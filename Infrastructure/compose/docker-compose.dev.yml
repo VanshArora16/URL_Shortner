@@ -1,0 +1,27 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    
+    container_name: url-shortener-mongodb
+    
+    ports:
+      - "${MONGO_PORT}:27017"
+    
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DATABASE}
+    
+    restart: unless-stopped
+
+    volumes:
+      - url_shortener_mongo_data:/data/db
+    
+    networks:
+      - url_Shortener
+  
+volumes:
+  url_shortener_mongo_data:
+  
+networks:
+  url_Shortener:
