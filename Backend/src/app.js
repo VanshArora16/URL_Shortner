@@ -1,11 +1,14 @@
-// Imports
+// Imports & loading env variables
+import dotenv from "dotenv";
+dotenv.config();
 import express from "express";
 import {nanoid} from "nanoid";
 
+
+
 // variable declarations
 const app = express();
-const PORT = 1632
-
+const PORT = process.env.PORT
 
 // middlewares
 app.use(express.json());
@@ -22,5 +25,5 @@ app.post("/api/create", (req, res) => {
 
 // Start the server
 app.listen(PORT, () => {
-    console.log(`Server is listening on ${PORT}!`)
+    console.log(`Server is listening on ${PORT}`)
 });
