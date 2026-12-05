@@ -378,3 +378,50 @@ Stored Document
 - `index` improves query performance.
 - `ObjectId` stores relationships between collections.
 - `ref` identifies which model the ObjectId belongs to.
+
+---
+
+## timestamps
+
+```javascript
+const urlSchema = new mongoose.Schema(
+    {
+        // fields...
+    },
+    {
+        timestamps: true,
+    },
+);
+```
+
+Enabling `timestamps` instructs Mongoose to automatically maintain two additional fields for every document.
+
+| Field       | Description                                            |
+| ----------- | ------------------------------------------------------ |
+| `createdAt` | The date and time when the document was first created. |
+| `updatedAt` | The date and time when the document was last modified. |
+
+Example:
+
+```json
+{
+    "_id": "...",
+    "original_url": "https://google.com",
+    "short_url": "Ab12Xyz",
+    "click_count": 3,
+    "createdAt": "2026-12-05T08:30:15.742Z",
+    "updatedAt": "2026-12-05T09:10:42.115Z"
+}
+```
+
+### Why use timestamps?
+
+- Automatically tracks document creation time.
+- Automatically tracks the last update time.
+- Useful for analytics and reporting.
+- Simplifies debugging and auditing.
+- Eliminates the need to manually maintain date fields.
+
+### Production Best Practice
+
+For most applications, enabling `timestamps: true` is recommended because it provides valuable metadata with minimal overhead.
