@@ -3,8 +3,11 @@ import dotenv from "dotenv";
 dotenv.config();
 import express from "express";
 import connectDB from "./config/mongo-db/config.js";
-import ShortUrl from "./models/ShortUrl/shortUrl.model.js";
-import shortUrlRouter from "./routes/shortUrl/shortUrl.route.js";
+import shortUrlRouter from "./routes/shortUrl/create.url.route.js";
+import redirectUrlRouter from "./routes/shortUrl/redirect.url.route.js";
+import { errorMiddleware } from "./common/error/error.middleware.js";
+import {AppError} from "./common/error/AppError.js";
+
 
 
 // variable declarations
@@ -18,34 +21,18 @@ app.use(express.urlencoded({ extended: true }));
 // routing
 // creating a short URL
 app.use("/api/create",shortUrlRouter);
-
-
 // redirecting to the original URL
-app.get("/:shortCode", async (req, res) => {
-    try{
-        const {shortCode} = req.params;
-        
-        if(!shortCode){
-            return res.status(400).json({success:false,message: "Short URL ID is required"});
-        }
+app.use("/",redirectUrlRouter);
 
-        const shortUrl = await ShortUrl.findOneAndUpdate({short_url: shortCode}, {$inc: {click_count: 1}}, {returnDocument: "after"});
 
-        if(shortUrl){
-            return res.redirect(shortUrl.original_url);
-        
-        }else{
-            return res.status(404).json({success:false,message: "Short URL not found"});
-        }
-        
-    }catch (error) {
-        console.error(error);
-        return res.status(500).json({success:false,message: "Internal Server Error"});
-    }
-});
-
+app.use(errorMiddleware);
 // Start the server
-app.listen(PORT, () => {
-    connectDB();
-    console.log(`Server is listening on ${PORT}`);
-});
+const startServer = async()=>{
+    await connectDB();
+
+    app.listen(PORT, () => {
+        console.log(`Server is listening on ${PORT}`);
+    });
+};
+
+startServer();
