@@ -2,8 +2,11 @@
 import dotenv from "dotenv";
 dotenv.config();
 import express from "express";
-import {nanoid} from "nanoid";
 import connectDB from "./config/mongo-db/config.js";
+import shortUrlRouter from "./routes/shortUrl/create.url.route.js";
+import redirectUrlRouter from "./routes/shortUrl/redirect.url.route.js";
+import { errorMiddleware } from "./common/error/error.middleware.js";
+import {AppError} from "./common/error/AppError.js";
 
 
 
@@ -16,16 +19,20 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // routing
-app.post("/api/create", (req, res) => {
-    const {URL} = req.body;
-    console.log(URL);
-    const id = nanoid(7);
-    res.send(id);
-});
+// creating a short URL
+app.use("/api/create",shortUrlRouter);
+// redirecting to the original URL
+app.use("/",redirectUrlRouter);
 
 
+app.use(errorMiddleware);
 // Start the server
-app.listen(PORT, () => {
-    connectDB();
-    console.log(`Server is listening on ${PORT}`);
-});
+const startServer = async()=>{
+    await connectDB();
+
+    app.listen(PORT, () => {
+        console.log(`Server is listening on ${PORT}`);
+    });
+};
+
+startServer();
