@@ -1,7 +1,7 @@
 # Slinger - Design System & Product Manifesto
 
-**Version:** 1.0  
-**Status:** Locked (Except Accent Color)
+**Version:** 1.1  
+**Status:** Locked 
 
 ---
 
@@ -439,19 +439,34 @@ Instead:
 
 ---
 
-## Accent Color
+## Theme Customization
 
-**Status:** Pending Final Decision
+Slinger supports independent appearance and accent themes.
 
-Current Candidates:
+### Appearance
 
+- Light
+- Dark
+- System
+
+### Accent Themes
+
+- Vintage Walnut (Default)
 - Deep Indigo
-- Vintage Walnut
-- Deep Burgundy
 - Forest Moss
+- Burgundy
 
-Only **one** accent color will be used throughout the application.
+Each accent theme includes a complete palette for:
 
+- Primary
+- Hover
+- Active
+- Focus
+- Links
+- Charts
+- Selection
+
+Users can combine any appearance mode with any accent theme.
 ---
 
 # 12. Design Tokens
