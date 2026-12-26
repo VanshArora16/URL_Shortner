@@ -1,5 +1,5 @@
 //  This file contain How far apart things are
-export const SPACING = {
+export const SPACING_TOKEN = {
     0: "0rem",
     px: "1px",
 

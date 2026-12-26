@@ -23,7 +23,7 @@
  * ============================================================================
  */
 
-export const PALETTES = {
+export const COLOR_PALETTES = {
     // neutral
     neutral: {
 

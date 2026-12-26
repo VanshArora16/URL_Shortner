@@ -1,12 +1,12 @@
 //  This file contains the configuration HOw text will look
 // Section 1: Font Families
-export const FONT_FAMILY = {
+export const FONT_FAMILY_TOKEN = {
     heading: '"Space Grotesk", sans-serif',
     body:  '"Inter", sans-serif',
 };
 
 // Section 2: Font Weights
-export const FONT_WEIGHT = {
+export const FONT_WEIGHT_TOKEN = {
     regular: 400,
     medium: 500,
     semibold: 600,
@@ -14,7 +14,7 @@ export const FONT_WEIGHT = {
 };
 
 // Section 3: Font Sizes
-export const FONT_SIZE= {
+export const FONT_SIZE_TOKEN = {
     xs: "0.75rem",          // 12 px
     sm: "0.875rem",         // 14 px
     base: "1 rem",          // 16 px
@@ -26,15 +26,15 @@ export const FONT_SIZE= {
 };
 
 // Section 4: Line Heights
-export const LINE_HEIGHT = {
+export const LINE_HEIGHT_TOKEN = {
     tight: 1.2,
     normal: 1.5,
     relaxed: 1.75,
 };
 
 // Section 5: Letter Spacing
-export const LETTER_SPACING = {
-  tight: "-0.025em",
-  normal: "0",
-  wide: "0.025em",
+export const LETTER_SPACING_TOKEN = {
+    tight: "-0.025em",
+    normal: "0",
+    wide: "0.025em",
 };

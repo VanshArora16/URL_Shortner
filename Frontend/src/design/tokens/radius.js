@@ -1,5 +1,5 @@
 // this files tells How rounded components are
-export const RADIUS = {
+export const RADIUS_TOKEN = {
   none: "0px",
   xs: "4px",
   sm: "6px",
