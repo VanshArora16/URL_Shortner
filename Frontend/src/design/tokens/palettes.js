@@ -24,10 +24,12 @@
  */
 
 export const PALETTES = {
+    // neutral
     neutral: {
 
     },
 
+    // Brand Accents
     walnut: {
 
     },
@@ -44,6 +46,7 @@ export const PALETTES = {
 
     },
     
+    // status colors
     success: {
 
     },
